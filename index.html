@@ -8,12 +8,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
     <style>
-        /* ===== CSS CUSTOM PROPERTIES ===== */
         :root {
             --navy: #1a2744;
             --navy-light: #2a3f66;
             --blue: #3b6fb5;
-            --blue-light: #5b8fd5;
             --teal: #2a9d8f;
             --teal-light: #40c4b0;
             --coral: #e07a5f;
@@ -31,12 +29,8 @@
             --radius-sm: 8px;
             --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-
-        /* ===== RESET & BASE ===== */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
         html { scroll-behavior: smooth; }
-
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: var(--text-dark);
@@ -44,774 +38,362 @@
             background: var(--bg-white);
             -webkit-font-smoothing: antialiased;
         }
-
-        h1, h2, h3, h4 {
-            font-family: 'Playfair Display', Georgia, serif;
-            line-height: 1.3;
-        }
-
-        a {
-            color: var(--blue);
-            text-decoration: none;
-            transition: color var(--transition);
-        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.3; }
+        a { color: var(--blue); text-decoration: none; transition: color var(--transition); }
         a:hover { color: var(--teal); }
-
         img { max-width: 100%; height: auto; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* ===== NAVIGATION ===== */
+        /* NAV */
         nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            transition: box-shadow var(--transition);
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border); transition: box-shadow var(--transition);
         }
         nav.scrolled { box-shadow: var(--shadow-md); }
-
         .nav-inner {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 68px;
+            max-width: 1140px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between; height: 68px;
         }
-
         .nav-logo {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--navy);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem;
+            color: var(--navy); display: flex; align-items: center; gap: 10px;
         }
-        .nav-logo .logo-icon {
-            width: 32px;
-            height: 32px;
+        .logo-icon {
+            width: 34px; height: 34px;
             background: linear-gradient(135deg, var(--teal), var(--blue));
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 16px;
-            font-weight: 700;
-            font-family: 'Inter', sans-serif;
+            border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 15px; font-weight: 700; font-family: 'Inter', sans-serif;
         }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
         .nav-links a {
-            color: var(--text-mid);
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.01em;
-            position: relative;
+            color: var(--text-mid); font-size: 0.88rem; font-weight: 500; position: relative;
         }
         .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--teal);
-            transition: width var(--transition);
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px; background: var(--teal); transition: width var(--transition);
         }
         .nav-links a:hover { color: var(--navy); }
         .nav-links a:hover::after { width: 100%; }
-
-        .nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 8px;
+        .nav-links .nav-cta > a {
+            background: var(--navy); color: white; padding: 8px 18px;
+            border-radius: 6px; font-size: 0.85rem;
         }
-        .nav-toggle span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--navy);
-            margin: 5px 0;
-            transition: var(--transition);
-        }
+        .nav-links .nav-cta > a:hover { background: var(--teal); color: white; }
+        .nav-links .nav-cta > a::after { display: none; }
+        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+        .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; }
 
-        /* ===== HERO ===== */
+        /* HERO */
         .hero {
             padding: 160px 0 100px;
-            background: linear-gradient(165deg, #f0f4f8 0%, #e8eff8 40%, #f0f7f5 100%);
-            position: relative;
-            overflow: hidden;
+            background: linear-gradient(160deg, #edf2f8 0%, #e5edf7 45%, #eaf5f3 100%);
+            position: relative; overflow: hidden;
         }
         .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -20%;
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(42,157,143,0.06) 0%, transparent 70%);
+            content: ''; position: absolute; top: -40%; right: -15%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(42,157,143,0.07) 0%, transparent 70%);
             border-radius: 50%;
         }
         .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            left: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(59,111,181,0.05) 0%, transparent 70%);
+            content: ''; position: absolute; bottom: -20%; left: -5%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(59,111,181,0.06) 0%, transparent 70%);
             border-radius: 50%;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 750px;
-        }
-
+        .hero-content { position: relative; z-index: 1; max-width: 780px; }
         .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            background: rgba(42,157,143,0.1);
-            color: var(--teal);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-radius: 20px;
-            margin-bottom: 24px;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px; background: rgba(42,157,143,0.1); color: var(--teal);
+            font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+            text-transform: uppercase; border-radius: 20px; margin-bottom: 22px;
         }
         .hero-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--teal);
-            border-radius: 50%;
+            content: ''; width: 6px; height: 6px;
+            background: var(--teal); border-radius: 50%;
         }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 8px;
-        }
-        .hero h1 em {
-            font-style: italic;
-            color: var(--teal);
-        }
-
+        .hero h1 { font-size: 2.8rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+        .hero h1 em { font-style: italic; color: var(--teal); }
         .hero-subtitle {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            font-weight: 400;
-            color: var(--text-mid);
-            margin-bottom: 24px;
-            font-style: italic;
+            font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic;
+            color: var(--text-mid); margin-bottom: 22px;
         }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-mid);
-            max-width: 600px;
-            margin-bottom: 36px;
+        .hero p { font-size: 1.08rem; color: var(--text-mid); max-width: 620px; margin-bottom: 36px; }
+        .hero-awards {
+            display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
         }
-
-        .hero-stats {
-            display: flex;
-            gap: 48px;
+        .award-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
+            border: 1px solid;
         }
-        .hero-stat {
-            text-align: left;
-        }
+        .award-chip.gold { background: rgba(212,168,67,0.1); color: #9a7412; border-color: rgba(212,168,67,0.3); }
+        .award-chip.blue { background: rgba(59,111,181,0.08); color: var(--blue); border-color: rgba(59,111,181,0.2); }
+        .award-chip.teal { background: rgba(42,157,143,0.08); color: #1f7a6e; border-color: rgba(42,157,143,0.25); }
+        .hero-stats { display: flex; gap: 48px; }
         .hero-stat .number {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--navy);
+            font-family: 'Playfair Display', serif; font-size: 2.4rem;
+            font-weight: 700; color: var(--navy); line-height: 1;
         }
         .hero-stat .label {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 500;
+            font-size: 0.78rem; color: var(--text-light);
+            text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; margin-top: 4px;
         }
 
-        /* ===== SECTIONS ===== */
-        section {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            margin-bottom: 56px;
-        }
+        /* SECTIONS */
+        section { padding: 96px 0; }
+        .section-header { margin-bottom: 52px; }
         .section-label {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--teal);
-            margin-bottom: 12px;
+            display: inline-block; font-size: 0.74rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
         }
-        .section-header h2 {
-            font-size: 2.4rem;
-            color: var(--navy);
-            margin-bottom: 16px;
-        }
-        .section-header p {
-            font-size: 1.05rem;
-            color: var(--text-mid);
-            max-width: 640px;
-        }
-
+        .section-header h2 { font-size: 2.3rem; color: var(--navy); margin-bottom: 14px; }
+        .section-header p { font-size: 1.04rem; color: var(--text-mid); max-width: 620px; }
         .bg-light { background: var(--bg-light); }
 
-        /* ===== ABOUT ===== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: start;
-        }
-        .about-text p {
-            color: var(--text-mid);
-            margin-bottom: 20px;
-            font-size: 1.02rem;
-        }
-
-        .about-pillars {
-            display: grid;
-            gap: 20px;
-        }
+        /* ABOUT */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+        .about-text p { color: var(--text-mid); margin-bottom: 18px; font-size: 1.01rem; }
+        .about-pillars { display: grid; gap: 18px; }
         .pillar {
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 28px;
+            background: var(--bg-white); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 26px;
             transition: all var(--transition);
         }
-        .pillar:hover {
-            border-color: var(--teal);
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
+        .pillar:hover { border-color: var(--teal); box-shadow: var(--shadow-md); transform: translateY(-2px); }
         .pillar-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            margin-bottom: 14px;
+            width: 42px; height: 42px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; margin-bottom: 12px;
         }
         .pillar-icon.pay { background: rgba(42,157,143,0.1); }
         .pillar-icon.policy { background: rgba(59,111,181,0.1); }
-        .pillar-icon.health { background: rgba(224,122,95,0.1); }
         .pillar-icon.data { background: rgba(212,168,67,0.1); }
-        .pillar h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 6px;
-        }
-        .pillar p {
-            font-size: 0.88rem;
-            color: var(--text-light);
-            line-height: 1.6;
-        }
+        .pillar h4 { font-family: 'Inter', sans-serif; font-size: 0.97rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+        .pillar p { font-size: 0.86rem; color: var(--text-light); line-height: 1.6; }
 
-        /* ===== PEOPLE ===== */
+        /* PEOPLE */
         .people-section-title {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-light);
-            margin-bottom: 28px;
-            padding-bottom: 12px;
-            border-bottom: 2px solid var(--border);
+            font-family: 'Inter', sans-serif; font-size: 0.76rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light);
+            margin-bottom: 26px; padding-bottom: 12px; border-bottom: 2px solid var(--border);
         }
-
-        .directors-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-            margin-bottom: 64px;
-        }
-
+        .directors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 56px; }
         .person-card {
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 36px 28px;
-            text-align: center;
+            background: var(--bg-white); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px 24px; text-align: center;
             transition: all var(--transition);
         }
-        .person-card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-4px);
-            border-color: transparent;
-        }
-
+        .person-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: transparent; }
         .person-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: white;
+            width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: white;
         }
         .avatar-da { background: linear-gradient(135deg, var(--teal), #1a8a7e); }
         .avatar-mb { background: linear-gradient(135deg, var(--blue), #2a5a9e); }
-        .avatar-dr { background: linear-gradient(135deg, var(--coral), #c4654a); }
+        .avatar-dgr { background: linear-gradient(135deg, var(--coral), #c4654a); }
+        .avatar-drea { background: linear-gradient(135deg, #059669, #047857); }
         .avatar-sa { background: linear-gradient(135deg, var(--gold), #b8922a); }
         .avatar-sz { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-        .avatar-drea { background: linear-gradient(135deg, #059669, #047857); }
-
-        .person-card h3 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 4px;
-        }
-        .person-title {
-            font-size: 0.85rem;
-            color: var(--teal);
-            font-weight: 500;
-            margin-bottom: 4px;
-        }
-        .person-affiliation {
-            font-size: 0.82rem;
-            color: var(--text-light);
-            margin-bottom: 14px;
-        }
-        .person-bio {
-            font-size: 0.87rem;
-            color: var(--text-mid);
-            line-height: 1.6;
-        }
-
-        .affiliates-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-        }
-
+        .person-card h3 { font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+        .person-title { font-size: 0.82rem; color: var(--teal); font-weight: 500; margin-bottom: 3px; }
+        .person-affiliation { font-size: 0.79rem; color: var(--text-light); margin-bottom: 13px; }
+        .person-bio { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+        .affiliates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
         .affiliate-card {
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 28px 24px;
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-            transition: all var(--transition);
+            background: var(--bg-white); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 24px 20px;
+            display: flex; align-items: flex-start; gap: 16px; transition: all var(--transition);
         }
-        .affiliate-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-
+        .affiliate-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
         .affiliate-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: white;
-            flex-shrink: 0;
+            width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: white;
         }
+        .affiliate-info h4 { font-family: 'Inter', sans-serif; font-size: 0.97rem; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+        .affiliate-info .person-title { font-size: 0.78rem; margin-bottom: 2px; }
+        .affiliate-info .person-affiliation { font-size: 0.75rem; margin-bottom: 7px; }
+        .affiliate-info .person-bio { font-size: 0.8rem; }
 
-        .affiliate-info h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 2px;
-        }
-        .affiliate-info .person-title {
-            font-size: 0.8rem;
-            margin-bottom: 2px;
-        }
-        .affiliate-info .person-affiliation {
-            font-size: 0.78rem;
-            margin-bottom: 8px;
-        }
-        .affiliate-info .person-bio {
-            font-size: 0.82rem;
-        }
-
-        /* ===== RESEARCH ===== */
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-        }
-
+        /* RESEARCH */
+        .research-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
         .research-card {
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 36px;
-            transition: all var(--transition);
-            position: relative;
-            overflow: hidden;
+            background: var(--bg-white); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px; position: relative;
+            overflow: hidden; transition: all var(--transition);
         }
         .research-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            transition: height var(--transition);
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 4px; height: 100%;
         }
         .research-card.stream-1::before { background: var(--teal); }
         .research-card.stream-2::before { background: var(--blue); }
         .research-card.stream-3::before { background: var(--coral); }
-        .research-card.stream-4::before { background: var(--gold); }
+        .research-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .research-card h3 { font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+        .research-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; margin-bottom: 14px; }
+        .research-papers { font-size: 0.8rem; color: var(--text-light); }
+        .research-papers strong { color: var(--text-mid); font-weight: 500; }
 
-        .research-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
-        }
-
-        .research-card h3 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 10px;
-        }
-        .research-card p {
-            font-size: 0.9rem;
-            color: var(--text-mid);
-            line-height: 1.65;
-            margin-bottom: 16px;
-        }
-        .research-papers {
-            font-size: 0.82rem;
-            color: var(--text-light);
-        }
-        .research-papers strong {
-            color: var(--text-mid);
-            font-weight: 500;
-        }
-
-        /* ===== PUBLICATIONS ===== */
-        .pub-filters {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 36px;
-            flex-wrap: wrap;
-        }
+        /* PUBLICATIONS */
+        .pub-filters { display: flex; gap: 10px; margin-bottom: 32px; flex-wrap: wrap; }
         .pub-filter {
-            padding: 8px 20px;
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--text-mid);
-            cursor: pointer;
-            transition: all var(--transition);
-            background: white;
+            padding: 7px 18px; border: 1px solid var(--border); border-radius: 24px;
+            font-size: 0.83rem; font-weight: 500; color: var(--text-mid);
+            cursor: pointer; transition: all var(--transition); background: white;
         }
-        .pub-filter:hover, .pub-filter.active {
-            background: var(--navy);
-            color: white;
-            border-color: var(--navy);
-        }
-
-        .pub-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-        }
-
+        .pub-filter:hover, .pub-filter.active { background: var(--navy); color: white; border-color: var(--navy); }
+        .pub-list { display: flex; flex-direction: column; }
         .pub-item {
-            padding: 22px 0;
-            border-bottom: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: 60px 1fr auto;
-            gap: 20px;
-            align-items: start;
-            transition: background var(--transition);
+            padding: 20px 0; border-bottom: 1px solid var(--border);
+            display: grid; grid-template-columns: 56px 1fr auto;
+            gap: 18px; align-items: start; transition: background var(--transition);
         }
         .pub-item:first-child { border-top: 1px solid var(--border); }
-        .pub-item:hover { background: rgba(248,249,252,0.5); }
-
-        .pub-year {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--text-light);
-            padding-top: 2px;
-        }
-
-        .pub-details h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 4px;
-            line-height: 1.4;
-        }
-        .pub-authors {
-            font-size: 0.84rem;
-            color: var(--text-mid);
-            margin-bottom: 4px;
-        }
-        .pub-venue {
-            font-size: 0.82rem;
-            color: var(--text-light);
-            font-style: italic;
-        }
-
+        .pub-item:hover { background: rgba(248,249,252,0.6); }
+        .pub-year { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 500; color: var(--text-light); padding-top: 2px; }
+        .pub-details h4 { font-family: 'Inter', sans-serif; font-size: 0.93rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; line-height: 1.4; }
+        .pub-authors { font-size: 0.82rem; color: var(--text-mid); margin-bottom: 3px; }
+        .pub-venue { font-size: 0.8rem; color: var(--text-light); font-style: italic; }
         .pub-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 0.72rem;
-            font-weight: 600;
-            white-space: nowrap;
-            margin-top: 4px;
+            display: inline-flex; align-items: center; padding: 3px 11px;
+            border-radius: 12px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; margin-top: 3px;
         }
-        .pub-badge.journal {
-            background: rgba(42,157,143,0.08);
-            color: var(--teal);
-        }
-        .pub-badge.practitioner {
-            background: rgba(224,122,95,0.08);
-            color: var(--coral);
-        }
-        .pub-badge.working {
-            background: rgba(59,111,181,0.08);
-            color: var(--blue);
-        }
-        .pub-badge.citations {
-            background: rgba(212,168,67,0.1);
-            color: #b8922a;
-        }
+        .pub-badge.journal { background: rgba(42,157,143,0.08); color: var(--teal); }
+        .pub-badge.practitioner { background: rgba(224,122,95,0.08); color: var(--coral); }
+        .pub-badge.working { background: rgba(59,111,181,0.08); color: var(--blue); }
+        .pub-badge.award { background: rgba(212,168,67,0.12); color: #9a7412; }
 
-        /* ===== IMPACT ===== */
-        .impact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-        }
-
+        /* IMPACT */
+        .impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
         .impact-card {
-            background: var(--bg-white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 32px;
-            transition: all var(--transition);
+            background: var(--bg-white); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 30px; transition: all var(--transition);
         }
-        .impact-card:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-2px);
+        .impact-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .impact-icon { font-size: 1.9rem; margin-bottom: 14px; }
+        .impact-card h4 { font-family: 'Inter', sans-serif; font-size: 0.98rem; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+        .impact-card p { font-size: 0.86rem; color: var(--text-mid); line-height: 1.6; }
+        .impact-source { margin-top: 12px; font-size: 0.76rem; color: var(--text-light); font-style: italic; }
+        .impact-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .impact-link {
+            font-size: 0.76rem; font-weight: 500; color: var(--blue);
+            display: inline-flex; align-items: center; gap: 4px;
         }
-        .impact-icon {
-            font-size: 2rem;
-            margin-bottom: 16px;
-        }
-        .impact-card h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--navy);
-            margin-bottom: 8px;
-        }
-        .impact-card p {
-            font-size: 0.88rem;
-            color: var(--text-mid);
-            line-height: 1.6;
-        }
-        .impact-card .impact-source {
-            margin-top: 14px;
-            font-size: 0.78rem;
-            color: var(--text-light);
-            font-style: italic;
-        }
+        .impact-link:hover { color: var(--teal); }
 
-        /* ===== PAYANALYTICS BANNER ===== */
-        .software-banner {
-            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-            border-radius: var(--radius);
-            padding: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            margin-top: 48px;
-            color: white;
-        }
-        .software-banner h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-            color: white;
-        }
-        .software-banner p {
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.75);
-            max-width: 500px;
-        }
-        .software-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 28px;
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 8px;
-            color: white;
-            font-size: 0.9rem;
-            font-weight: 500;
-            white-space: nowrap;
-            transition: all var(--transition);
-        }
-        .software-badge:hover {
-            background: rgba(255,255,255,0.2);
-            color: white;
-        }
-
-        /* ===== FOOTER ===== */
-        footer {
+        /* WORK WITH US */
+        .work-section {
             background: var(--navy);
-            color: rgba(255,255,255,0.7);
-            padding: 64px 0 40px;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 48px;
-            margin-bottom: 48px;
-        }
-        .footer-brand h3 {
-            font-size: 1.4rem;
             color: white;
-            margin-bottom: 12px;
         }
-        .footer-brand p {
-            font-size: 0.88rem;
-            line-height: 1.7;
-            max-width: 360px;
+        .work-section .section-label { color: var(--teal-light); }
+        .work-section .section-header h2 { color: white; }
+        .work-section .section-header p { color: rgba(255,255,255,0.7); max-width: 640px; }
+        .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
+        .work-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius); padding: 32px; transition: all var(--transition);
         }
+        .work-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(42,157,143,0.4); transform: translateY(-2px); }
+        .work-card-icon {
+            width: 48px; height: 48px; border-radius: 12px; margin-bottom: 18px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+        }
+        .work-card-icon.research { background: rgba(42,157,143,0.2); }
+        .work-card-icon.advisory { background: rgba(59,111,181,0.2); }
+        .work-card-icon.speaking { background: rgba(212,168,67,0.2); }
+        .work-card h3 { font-family: 'Inter', sans-serif; font-size: 1.05rem; font-weight: 600; color: white; margin-bottom: 10px; }
+        .work-card p { font-size: 0.88rem; color: rgba(255,255,255,0.68); line-height: 1.65; margin-bottom: 16px; }
+        .work-card ul { list-style: none; }
+        .work-card ul li {
+            font-size: 0.83rem; color: rgba(255,255,255,0.6); padding: 4px 0;
+            display: flex; align-items: flex-start; gap: 8px;
+        }
+        .work-card ul li::before { content: '→'; color: var(--teal-light); flex-shrink: 0; }
+        .work-cta {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius); padding: 40px 48px;
+            display: flex; align-items: center; justify-content: space-between; gap: 40px;
+        }
+        .work-cta-text h3 { font-size: 1.5rem; color: white; margin-bottom: 8px; }
+        .work-cta-text p { font-size: 0.93rem; color: rgba(255,255,255,0.65); max-width: 500px; }
+        .work-cta-actions { display: flex; gap: 14px; flex-shrink: 0; }
+        .btn-primary {
+            padding: 13px 28px; background: var(--teal); color: white;
+            border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+            transition: all var(--transition); display: inline-block; white-space: nowrap;
+        }
+        .btn-primary:hover { background: #24877a; color: white; transform: translateY(-1px); }
+        .btn-secondary {
+            padding: 13px 28px; background: transparent; color: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.25); border-radius: 8px;
+            font-size: 0.9rem; font-weight: 500; transition: all var(--transition);
+            display: inline-block; white-space: nowrap;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.08); color: white; }
+
+        /* FOOTER */
+        footer { background: #111827; color: rgba(255,255,255,0.65); padding: 60px 0 36px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 44px; }
+        .footer-brand h3 { font-size: 1.3rem; color: white; margin-bottom: 10px; }
+        .footer-brand p { font-size: 0.86rem; line-height: 1.7; max-width: 340px; }
         .footer-col h4 {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.5);
-            margin-bottom: 16px;
+            font-family: 'Inter', sans-serif; font-size: 0.74rem; font-weight: 600;
+            letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 14px;
         }
-        .footer-col ul {
-            list-style: none;
-        }
-        .footer-col li {
-            margin-bottom: 10px;
-        }
-        .footer-col a {
-            color: rgba(255,255,255,0.7);
-            font-size: 0.88rem;
-        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 9px; }
+        .footer-col a { color: rgba(255,255,255,0.65); font-size: 0.86rem; }
         .footer-col a:hover { color: var(--teal-light); }
-
         .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 28px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: rgba(255,255,255,0.4);
+            border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+            display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.35);
         }
-        .footer-affiliations {
-            display: flex;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
+        .footer-affiliations { display: flex; gap: 20px; flex-wrap: wrap; }
 
-        /* ===== RESPONSIVE ===== */
+        /* RESPONSIVE */
         @media (max-width: 968px) {
             .hero h1 { font-size: 2.1rem; }
             .about-grid { grid-template-columns: 1fr; gap: 40px; }
             .directors-grid { grid-template-columns: 1fr 1fr; }
-            .affiliates-grid { grid-template-columns: 1fr; }
+            .affiliates-grid { grid-template-columns: 1fr 1fr; }
             .research-grid { grid-template-columns: 1fr; }
             .impact-grid { grid-template-columns: 1fr 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
+            .work-cta { flex-direction: column; gap: 24px; }
             .footer-grid { grid-template-columns: 1fr; }
-            .software-banner { flex-direction: column; text-align: center; }
         }
-
         @media (max-width: 640px) {
             .hero { padding: 120px 0 64px; }
-            .hero h1 { font-size: 1.7rem; }
-            .hero-stats { gap: 32px; flex-wrap: wrap; }
-            .hero-stat .number { font-size: 1.8rem; }
+            .hero h1 { font-size: 1.75rem; }
+            .hero-stats { gap: 28px; flex-wrap: wrap; }
             section { padding: 64px 0; }
             .section-header h2 { font-size: 1.8rem; }
             .directors-grid { grid-template-columns: 1fr; }
+            .affiliates-grid { grid-template-columns: 1fr; }
             .impact-grid { grid-template-columns: 1fr; }
-            .pub-item { grid-template-columns: 48px 1fr; }
+            .pub-item { grid-template-columns: 44px 1fr; }
             .pub-badge { display: none; }
             .nav-links { display: none; }
             .nav-toggle { display: block; }
             .nav-links.open {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 68px;
-                left: 0;
-                right: 0;
-                background: white;
-                padding: 24px;
-                border-bottom: 1px solid var(--border);
-                box-shadow: var(--shadow-md);
+                display: flex; flex-direction: column; position: absolute;
+                top: 68px; left: 0; right: 0; background: white;
+                padding: 20px 24px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md);
             }
-            .footer-bottom { flex-direction: column; gap: 12px; }
+            .work-cta-actions { flex-direction: column; width: 100%; }
+            .btn-primary, .btn-secondary { text-align: center; }
+            .footer-bottom { flex-direction: column; gap: 10px; }
         }
     </style>
 </head>
 <body>
 
-<!-- ===== NAVIGATION ===== -->
+<!-- NAV -->
 <nav id="navbar">
     <div class="nav-inner">
         <a href="#" class="nav-logo">
@@ -824,6 +406,7 @@
             <li><a href="#research">Research</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#impact">Impact</a></li>
+            <li class="nav-cta"><a href="#work-with-us">Work With Us</a></li>
         </ul>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
             <span></span><span></span><span></span>
@@ -831,26 +414,36 @@
     </div>
 </nav>
 
-<!-- ===== HERO ===== -->
+<!-- HERO -->
 <section class="hero">
     <div class="container">
         <div class="hero-content">
-            <div class="hero-badge">Research Group</div>
+            <div class="hero-badge">Research Group &bull; Est. 2016</div>
             <h1>Center for Gender, Compensation &amp; <em>Labor Analytics</em></h1>
-            <p class="hero-subtitle">Bridging HR Analytics, Labor Economics &amp; Equity Research</p>
+            <p class="hero-subtitle">Bridging Academic Rigor and Real-World Impact on Workplace Equity</p>
             <p>
-                We study how organizations can use analytics to build fairer workplaces&mdash;from
-                diagnosing pay gaps to evaluating the impact of equity legislation. Our research
-                bridges labor economics, organizational strategy, and public policy.
+                We are a multi-institutional research group producing the leading academic work on gender pay gaps,
+                pay transparency legislation, and compensation equity. Our research has been published in
+                top journals, featured in <em>Harvard Business Review</em>, and turned into tools used by
+                organizations around the world.
             </p>
+            <div class="hero-awards">
+                <span class="award-chip gold">&#127942; Wharton People Analytics — 2&times; Award Winner</span>
+                <span class="award-chip blue">&#128218; 3&times; Harvard Business Review</span>
+                <span class="award-chip teal">&#9733; Knight&rsquo;s Cross of the Order of the Falcon</span>
+            </div>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <div class="number">25+</div>
+                    <div class="number">10+</div>
                     <div class="label">Publications</div>
                 </div>
                 <div class="hero-stat">
-                    <div class="number">400+</div>
+                    <div class="number">50+</div>
                     <div class="label">Citations</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">200M+</div>
+                    <div class="label">Job Postings Analyzed</div>
                 </div>
                 <div class="hero-stat">
                     <div class="number">6</div>
@@ -861,66 +454,63 @@
     </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
+<!-- ABOUT -->
 <section id="about">
     <div class="container">
         <div class="about-grid">
             <div class="about-text">
-                <div class="section-label">About the Lab</div>
-                <h2 style="font-size: 2.2rem; color: var(--navy); margin-bottom: 20px;">
+                <div class="section-label">About the Center</div>
+                <h2 style="font-size: 2.1rem; color: var(--navy); margin-bottom: 18px;">
                     Closing gaps with data
                 </h2>
                 <p>
-                    The CGCLA brings together researchers from operations management,
-                    strategy, and analytics to study workplace equity. Our work sits at the
-                    intersection of rigorous quantitative methods and pressing social questions:
-                    How should a firm respond when it discovers a gender pay gap? What happens
-                    when pay transparency laws take effect? Do board gender quotas change how
-                    companies treat women throughout the organization?
+                    The CGCLA brings together researchers from operations management, strategy, and
+                    economics to produce rigorous, policy-relevant scholarship on workplace equity.
+                    We are best known for our work on the gender pay gap&mdash;how it arises, how firms
+                    should close it, and what happens when they get it wrong.
                 </p>
                 <p>
-                    We combine optimization models, econometric analysis, and large-scale
-                    datasets&mdash;from millions of LinkedIn job postings to the payroll records
-                    of hundreds of thousands of federal employees&mdash;to answer these questions
-                    with empirical rigor.
+                    Our research sits at a rare intersection: it is mathematically rigorous enough
+                    to publish in top academic journals, and practically actionable enough to be
+                    featured in <em>Harvard Business Review</em> and built into commercial software
+                    used by global organizations.
                 </p>
                 <p>
-                    Our research has been published in <em>Organization Science</em>,
-                    <em>Production and Operations Management</em>,
-                    <em>Harvard Business Review</em>, and other leading outlets.
+                    We collaborate directly with companies, governments, and HR leaders to translate
+                    our findings into practice&mdash;and we bring real-world data back into our research.
+                    That feedback loop is what makes our work distinctive.
                 </p>
             </div>
             <div class="about-pillars">
                 <div class="pillar">
                     <div class="pillar-icon pay">&#9878;</div>
                     <h4>Pay Equity Analytics</h4>
-                    <p>Optimal firm responses to gender pay gaps. How to close gaps without unintended consequences across intersecting groups.</p>
+                    <p>Optimal, data-driven strategies for diagnosing and closing demographic pay gaps&mdash;without unintended consequences across intersecting groups.</p>
                 </div>
                 <div class="pillar">
                     <div class="pillar-icon policy">&#9881;</div>
                     <h4>Equity Legislation &amp; Policy</h4>
-                    <p>Impact of pay transparency laws, equal pay certification (Iceland), and board gender quotas on firm behavior.</p>
+                    <p>Measuring the real effects of pay transparency laws, equal pay certification mandates, and board gender quotas on firm behavior.</p>
                 </div>
                 <div class="pillar">
                     <div class="pillar-icon data">&#9733;</div>
-                    <h4>People Analytics</h4>
-                    <p>Translating academic research into actionable tools for HR leaders and policymakers.</p>
+                    <h4>People Analytics in Practice</h4>
+                    <p>Translating academic research into decision-support tools for HR leaders, compensation teams, and policymakers.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ===== PEOPLE ===== -->
+<!-- PEOPLE -->
 <section id="people" class="bg-light">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Our Team</div>
             <h2>People</h2>
-            <p>Researchers across four universities working at the intersection of analytics, strategy, and workplace equity.</p>
+            <p>Six researchers across five universities, working at the intersection of analytics, organizational strategy, and labor economics.</p>
         </div>
 
-        <!-- Co-Directors -->
         <div class="people-section-title">Co-Directors</div>
         <div class="directors-grid">
             <div class="person-card">
@@ -929,9 +519,9 @@
                 <div class="person-title">Associate Professor of Analytics</div>
                 <div class="person-affiliation">Villanova School of Business</div>
                 <p class="person-bio">
-                    Studies how firms should respond to gender pay gaps and the effects of pay
-                    transparency legislation. Published in <em>Organization Science</em>,
-                    <em>POM</em>, and <em>Harvard Business Review</em>.
+                    Leads our research on optimal firm responses to gender pay gaps and the
+                    behavioral effects of pay transparency legislation. Three articles in
+                    <em>Harvard Business Review</em>. Co-founder of PayAnalytics (acq. beqom, 2023).
                 </p>
             </div>
             <div class="person-card">
@@ -940,27 +530,35 @@
                 <div class="person-title">Associate Professor of Management Science &amp; Statistics</div>
                 <div class="person-affiliation">Robert H. Smith School of Business, University of Maryland</div>
                 <p class="person-bio">
-                    Combines optimization and data analytics to study pay equity and
-                    labor market dynamics. Knight&rsquo;s Cross of the Icelandic Order
-                    of the Falcon (2024). PhD, MIT.
+                    Combines optimization and large-scale data analytics to study pay equity
+                    and labor market dynamics. Knight&rsquo;s Cross of the Icelandic Order of
+                    the Falcon (2024). Co-founder of PayAnalytics. PhD, MIT.
                 </p>
             </div>
             <div class="person-card">
-                <div class="person-avatar avatar-dr">DR</div>
+                <div class="person-avatar avatar-dgr">DGR</div>
                 <h3>David Gaddis Ross</h3>
-                <div class="person-title">R. Perry Frankland Professor</div>
+                <div class="person-title">R. Perry Frankland Professor of Management</div>
                 <div class="person-affiliation">Warrington College of Business, University of Florida</div>
                 <p class="person-bio">
-                    Studies organizational strategy and governance with a focus on gender
-                    issues in top management. Associate Editor of <em>Strategic Management
-                    Journal</em>. PayAnalytics advisor. Previously at Columbia Business School.
+                    Studies corporate governance and organizational strategy, with a focus
+                    on gender in top management and board composition. Associate Editor,
+                    <em>Strategic Management Journal</em>. Previously at Columbia Business School.
                 </p>
             </div>
         </div>
 
-        <!-- Affiliated Researchers -->
         <div class="people-section-title">Affiliated Researchers</div>
         <div class="affiliates-grid">
+            <div class="affiliate-card">
+                <div class="affiliate-avatar avatar-drea">DR</div>
+                <div class="affiliate-info">
+                    <h4>David Rea</h4>
+                    <div class="person-title">Assistant Professor</div>
+                    <div class="person-affiliation">Lehigh University</div>
+                    <p class="person-bio">Research on pay transparency legislation and labor market dynamics using large-scale job posting data.</p>
+                </div>
+            </div>
             <div class="affiliate-card">
                 <div class="affiliate-avatar avatar-sa">SA</div>
                 <div class="affiliate-info">
@@ -976,64 +574,58 @@
                     <h4>Sana Zafar</h4>
                     <div class="person-title">Assistant Professor of Management</div>
                     <div class="person-affiliation">Georgia Southern University</div>
-                    <p class="person-bio">Studies implications of gender pay gaps for employee satisfaction using U.S. federal government payroll data.</p>
-                </div>
-            </div>
-            <div class="affiliate-card">
-                <div class="affiliate-avatar avatar-drea">DR</div>
-                <div class="affiliate-info">
-                    <h4>David Rea</h4>
-                    <div class="person-title">Assistant Professor</div>
-                    <div class="person-affiliation">Lehigh University</div>
-                    <p class="person-bio">Research on pay transparency legislation and labor market dynamics using large-scale job posting data.</p>
+                    <p class="person-bio">Studies how gender pay gaps affect employee satisfaction, using nine years of U.S. federal government payroll data.</p>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ===== RESEARCH ===== -->
+<!-- RESEARCH -->
 <section id="research">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Research Streams</div>
             <h2>What We Study</h2>
-            <p>Our work spans three interconnected research programs, united by the use of analytics to understand and improve workplace equity.</p>
+            <p>Three interconnected programs united by rigorous analytics and a commitment to closing workplace equity gaps.</p>
         </div>
-
         <div class="research-grid">
             <div class="research-card stream-1">
                 <h3>Pay Equity Analytics</h3>
                 <p>
-                    How should a firm respond when it discovers a gender pay gap? We develop
-                    optimization models for closing demographic pay gaps that account for
-                    budget constraints, intersecting identity groups, and the risk of
-                    unintended consequences. Our models show that naive gap-closing
-                    strategies can inadvertently widen gaps for subgroups.
+                    How should a firm respond optimally when it discovers a gender pay gap?
+                    We develop analytical models that account for budget constraints,
+                    intersecting demographic groups, and the serious risk of unintended
+                    consequences. Our work shows that common gap-closing approaches can
+                    inadvertently widen disparities for subgroups&mdash;and we tell you how to avoid that.
                 </p>
                 <div class="research-papers">
-                    <strong>Key papers:</strong> Anderson, Bjarnadottir &amp; Ross (<em>Organization Science</em>, 2019; <em>POM</em>, 2023; <em>Organization Science</em>, 2025)
+                    <strong>Key papers:</strong> Anderson, Bjarnadottir &amp; Ross
+                    (<em>Organization Science</em>, 2019 &bull; <em>POM</em>, 2023 &bull; <em>Organization Science</em>, 2025)
                 </div>
             </div>
             <div class="research-card stream-2">
-                <h3>Equity Legislation &amp; Policy</h3>
+                <h3>Pay Transparency &amp; Equity Legislation</h3>
                 <p>
-                    We study how legislative interventions&mdash;pay transparency laws, equal
-                    pay certification mandates, and board gender quotas&mdash;change firm behavior.
-                    Using 200+ million LinkedIn job postings and cross-country data from Iceland
-                    and the EU, we measure both intended effects and unintended responses.
+                    We measure how legislative interventions&mdash;pay transparency laws,
+                    equal pay certification mandates (Iceland), and board gender
+                    quotas&mdash;change what firms actually do. Using 200+ million LinkedIn
+                    job postings and cross-country data, we capture both intended effects
+                    and unintended behavioral responses.
                 </p>
                 <div class="research-papers">
-                    <strong>Key papers:</strong> Anderson, Ross, Bjarnadottir &amp; Rea (pay transparency, working paper); Anderson, Bjarnadottir, Ahmadi Harandi &amp; Ross (board quotas, <em>AOM</em> 2025); Anderson &amp; Bjarnadottir (Iceland, working paper)
+                    <strong>Key papers:</strong> Anderson, Ross, Bjarnadottir &amp; Rea (pay transparency, WP);
+                    Anderson, Bjarnadottir, Ahmadi Harandi &amp; Ross (board quotas, <em>AOM</em> 2025);
+                    Anderson &amp; Bjarnadottir (Iceland equal pay cert., WP)
                 </div>
             </div>
             <div class="research-card stream-3">
-                <h3>Federal Government Pay Gaps</h3>
+                <h3>Pay Gaps, Satisfaction &amp; Organizational Outcomes</h3>
                 <p>
-                    Using nine years of payroll data from 125 U.S. federal sub-agencies and
-                    matched employee satisfaction surveys, we study how gender pay gaps
-                    affect organizational outcomes. We find that pay gaps reduce satisfaction
-                    for both men and women&mdash;but through different psychological mechanisms.
+                    Using nine years of payroll data from 125 U.S. federal sub-agencies
+                    matched to employee satisfaction surveys, we study how gender pay gaps
+                    ripple through organizations. We find that gaps reduce satisfaction for
+                    both men and women&mdash;but through fundamentally different mechanisms.
                 </p>
                 <div class="research-papers">
                     <strong>Key papers:</strong> Anderson, Bjarnadottir, Zafar &amp; Ross (working paper)
@@ -1043,24 +635,21 @@
     </div>
 </section>
 
-<!-- ===== PUBLICATIONS ===== -->
+<!-- PUBLICATIONS -->
 <section id="publications" class="bg-light">
     <div class="container">
         <div class="section-header">
             <div class="section-label">Selected Works</div>
             <h2>Publications</h2>
         </div>
-
         <div class="pub-filters">
-            <button class="pub-filter active" onclick="filterPubs('all')">All</button>
-            <button class="pub-filter" onclick="filterPubs('equity')">Pay Equity</button>
-            <button class="pub-filter" onclick="filterPubs('policy')">Policy &amp; Legislation</button>
-            <button class="pub-filter" onclick="filterPubs('practitioner')">Practitioner</button>
+            <button class="pub-filter active" onclick="filterPubs('all', event)">All</button>
+            <button class="pub-filter" onclick="filterPubs('equity', event)">Pay Equity</button>
+            <button class="pub-filter" onclick="filterPubs('policy', event)">Policy &amp; Legislation</button>
+            <button class="pub-filter" onclick="filterPubs('practitioner', event)">Practitioner</button>
         </div>
-
         <div class="pub-list" id="pubList">
 
-            <!-- 2025 -->
             <div class="pub-item" data-cat="equity">
                 <div class="pub-year">2025</div>
                 <div class="pub-details">
@@ -1081,14 +670,22 @@
                 <span class="pub-badge journal">Conference</span>
             </div>
 
+            <div class="pub-item" data-cat="practitioner">
+                <div class="pub-year">2024</div>
+                <div class="pub-details">
+                    <h4>A Better Way for Companies to Address Pay Gaps</h4>
+                    <div class="pub-authors">MV Bjarnadottir, D Anderson</div>
+                    <div class="pub-venue">Harvard Business Review &nbsp;&middot;&nbsp; Feb 2024</div>
+                </div>
+                <span class="pub-badge practitioner">HBR</span>
+            </div>
 
-            <!-- 2023 -->
             <div class="pub-item" data-cat="equity">
                 <div class="pub-year">2023</div>
                 <div class="pub-details">
                     <h4>Bridging the Gap: Applying Analytics to Address Gender Pay Inequity</h4>
                     <div class="pub-authors">D Anderson, MV Bjarnadottir, DG Ross</div>
-                    <div class="pub-venue">Production and Operations Management &nbsp; &middot; &nbsp; 20 citations</div>
+                    <div class="pub-venue">Production and Operations Management &nbsp;&middot;&nbsp; 20 citations</div>
                 </div>
                 <span class="pub-badge journal">Journal</span>
             </div>
@@ -1103,26 +700,32 @@
                 <span class="pub-badge journal">Journal</span>
             </div>
 
-
-            <!-- 2022 -->
             <div class="pub-item" data-cat="practitioner">
                 <div class="pub-year">2022</div>
                 <div class="pub-details">
                     <h4>Using People Analytics to Build an Equitable Workplace</h4>
                     <div class="pub-authors">D Anderson, MV Bjarnadottir</div>
-                    <div class="pub-venue">Harvard Business Review</div>
+                    <div class="pub-venue">Harvard Business Review &nbsp;&middot;&nbsp; Jan 2022</div>
                 </div>
                 <span class="pub-badge practitioner">HBR</span>
             </div>
 
+            <div class="pub-item" data-cat="practitioner">
+                <div class="pub-year">2021</div>
+                <div class="pub-details">
+                    <h4>There Are No Colorblind Models in a Colorful World</h4>
+                    <div class="pub-authors">MV Bjarnadottir, D Anderson, DG Ross</div>
+                    <div class="pub-venue">Wharton People Analytics Conference &nbsp;&middot;&nbsp; <strong>&#127942; 1st Place, White Paper Competition</strong></div>
+                </div>
+                <span class="pub-badge award">Award Winner</span>
+            </div>
 
-            <!-- 2019 -->
             <div class="pub-item" data-cat="equity">
                 <div class="pub-year">2019</div>
                 <div class="pub-details">
                     <h4>On a Firm&rsquo;s Optimal Response to Pressure for Gender Pay Equity</h4>
                     <div class="pub-authors">D Anderson, MV Bjarnadottir, DG Ross</div>
-                    <div class="pub-venue">Organization Science &nbsp; &middot; &nbsp; 29 citations</div>
+                    <div class="pub-venue">Organization Science &nbsp;&middot;&nbsp; 29 citations</div>
                 </div>
                 <span class="pub-badge journal">Journal</span>
             </div>
@@ -1132,12 +735,11 @@
                 <div class="pub-details">
                     <h4>Why Companies&rsquo; Attempts to Close the Gender Pay Gap Often Fail</h4>
                     <div class="pub-authors">D Anderson, MV Bjarnadottir, DG Ross</div>
-                    <div class="pub-venue">Harvard Business Review</div>
+                    <div class="pub-venue">Harvard Business Review &nbsp;&middot;&nbsp; Jan 2019</div>
                 </div>
                 <span class="pub-badge practitioner">HBR</span>
             </div>
 
-            <!-- Working Papers -->
             <div class="pub-item" data-cat="equity">
                 <div class="pub-year">WP</div>
                 <div class="pub-details">
@@ -1172,50 +774,123 @@
     </div>
 </section>
 
-<!-- ===== IMPACT ===== -->
+<!-- IMPACT -->
 <section id="impact">
     <div class="container">
         <div class="section-header">
-            <div class="section-label">Real-World Impact</div>
+            <div class="section-label">Recognition &amp; Impact</div>
             <h2>Beyond the Academy</h2>
-            <p>Our research informs practitioners, policymakers, and the public conversation about workplace equity.</p>
+            <p>Our research shapes how organizations think and act on workplace equity&mdash;in the boardroom, the HR function, and the public discourse.</p>
         </div>
-
         <div class="impact-grid">
             <div class="impact-card">
                 <div class="impact-icon">&#128218;</div>
-                <h4>Harvard Business Review</h4>
+                <h4>Three Articles in Harvard Business Review</h4>
                 <p>
-                    Two HBR articles translating our pay equity research for business leaders: why
-                    gap-closing efforts fail, and how people analytics can build equitable workplaces.
+                    We have published three HBR pieces translating our academic research for
+                    senior leaders: why gap-closing efforts fail, how people analytics builds
+                    equitable workplaces, and a structured framework for addressing pay gaps.
                 </p>
-                <div class="impact-source">HBR, 2019 &amp; 2022</div>
+                <div class="impact-links">
+                    <a href="https://hbr.org/2019/01/why-companies-attempts-to-close-the-gender-pay-gap-often-fail" target="_blank" rel="noopener" class="impact-link">2019 ↗</a>
+                    <a href="https://hbr.org/2022/01/using-people-analytics-to-build-an-equitable-workplace" target="_blank" rel="noopener" class="impact-link">2022 ↗</a>
+                    <a href="https://hbr.org/2024/02/a-better-way-for-companies-to-address-pay-gaps" target="_blank" rel="noopener" class="impact-link">2024 ↗</a>
+                </div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">&#127942;</div>
+                <h4>Two Wharton People Analytics Awards</h4>
+                <p>
+                    <strong>2019 Startup Competition Winner</strong> &mdash; PayAnalytics, the company built on our research, won the inaugural Wharton People Analytics startup competition.
+                    <br><br>
+                    <strong>2021 White Paper Competition &mdash; 1st Place</strong> &mdash; &ldquo;There Are No Colorblind Models in a Colorful World&rdquo; won the top prize for white paper research.
+                </p>
+                <div class="impact-source">Wharton People Analytics Conference, 2019 &amp; 2021</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">&#9733;</div>
+                <h4>Knight&rsquo;s Cross of the Order of the Falcon</h4>
+                <p>
+                    Prof. Bjarnadottir was awarded Iceland&rsquo;s highest state honor by the President of
+                    Iceland in 2024, recognizing her contributions to gender equality research and
+                    her work building tools that organizations worldwide use to close pay gaps.
+                </p>
+                <div class="impact-source">Awarded by the President of Iceland, 2024</div>
             </div>
             <div class="impact-card">
                 <div class="impact-icon">&#128202;</div>
                 <h4>200M+ Job Postings Analyzed</h4>
                 <p>
-                    Our pay transparency research uses one of the largest datasets of job
-                    listings ever assembled&mdash;over 200 million LinkedIn postings&mdash;to
-                    measure how legislation changes employer behavior.
+                    Our ongoing pay transparency research draws on one of the largest job
+                    posting datasets ever assembled&mdash;more than 200 million LinkedIn listings
+                    from 2020&ndash;2023&mdash;to measure how employers respond to salary disclosure laws.
                 </p>
-                <div class="impact-source">Ongoing research with CoreSignal data</div>
-            </div>
-            <div class="impact-card">
-                <div class="impact-icon">&#127942;</div>
-                <h4>National Recognition</h4>
-                <p>
-                    Bjarnadottir received the Knight&rsquo;s Cross of the Icelandic Order of the Falcon
-                    (2024) for contributions to gender equality&mdash;Iceland&rsquo;s highest state honor.
-                </p>
-                <div class="impact-source">Awarded by the President of Iceland</div>
+                <div class="impact-source">Research partnership with CoreSignal</div>
             </div>
         </div>
-
     </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- WORK WITH US -->
+<section id="work-with-us" class="work-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Collaborate</div>
+            <h2>Work With the Center</h2>
+            <p>
+                We work with companies, government agencies, and HR teams to bridge the gap
+                between academic research and real-world action on pay equity and compensation analytics.
+            </p>
+        </div>
+        <div class="work-grid">
+            <div class="work-card">
+                <div class="work-card-icon research">&#128300;</div>
+                <h3>Research Partnership</h3>
+                <p>Collaborate with us on publishable research. You bring proprietary data and a real problem; we bring rigorous methodology and external credibility.</p>
+                <ul>
+                    <li>Co-authorship on academic publications</li>
+                    <li>Actionable, data-driven recommendations</li>
+                    <li>Confidential, IRB-compliant data handling</li>
+                    <li>Past partners include Fortune 500 HR teams and government agencies</li>
+                </ul>
+            </div>
+            <div class="work-card">
+                <div class="work-card-icon advisory">&#128203;</div>
+                <h3>Advisory &amp; Analysis</h3>
+                <p>Engage our team directly to design or audit your compensation equity analysis, prepare for pay transparency reporting, or evaluate policy changes.</p>
+                <ul>
+                    <li>Pay equity audit design and review</li>
+                    <li>Pay transparency readiness assessment</li>
+                    <li>Expert review of compensation methodology</li>
+                    <li>Support for litigation or regulatory matters</li>
+                </ul>
+            </div>
+            <div class="work-card">
+                <div class="work-card-icon speaking">&#127908;</div>
+                <h3>Speaking &amp; Education</h3>
+                <p>Bring our research to your leadership team, HR conference, or organization. We translate complex analytics into clear, actionable frameworks.</p>
+                <ul>
+                    <li>Keynotes and panel appearances</li>
+                    <li>Executive education workshops</li>
+                    <li>Custom training for HR and compensation teams</li>
+                    <li>Past engagements at Wharton, SHRM, and WorldatWork</li>
+                </ul>
+            </div>
+        </div>
+        <div class="work-cta">
+            <div class="work-cta-text">
+                <h3>Let&rsquo;s start a conversation</h3>
+                <p>Whether you&rsquo;re looking to understand your pay gaps, respond to new legislation, or design a research study, we&rsquo;d love to hear from you.</p>
+            </div>
+            <div class="work-cta-actions">
+                <a href="mailto:david.anderson@villanova.edu" class="btn-primary">Get in Touch</a>
+                <a href="#publications" class="btn-secondary">See Our Research</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
     <div class="container">
         <div class="footer-grid">
@@ -1223,25 +898,26 @@
                 <h3>CGCLA</h3>
                 <p>
                     The Center for Gender, Compensation &amp; Labor Analytics is a multi-institutional
-                    research group studying workplace equity through the lens of analytics,
-                    economics, and policy. We believe data is the first step toward fairness.
+                    research group producing rigorous, impactful scholarship on workplace equity.
+                    We believe good data is the first step toward fair pay.
                 </p>
             </div>
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4>Navigate</h4>
                 <ul>
                     <li><a href="#about">About</a></li>
                     <li><a href="#people">People</a></li>
                     <li><a href="#research">Research</a></li>
                     <li><a href="#publications">Publications</a></li>
                     <li><a href="#impact">Impact</a></li>
+                    <li><a href="#work-with-us">Work With Us</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Affiliations</h4>
                 <ul>
                     <li><a href="https://www1.villanova.edu/university/business.html" target="_blank" rel="noopener">Villanova School of Business</a></li>
-                    <li><a href="https://www.rhsmith.umd.edu" target="_blank" rel="noopener">UMD Smith School of Business</a></li>
+                    <li><a href="https://www.rhsmith.umd.edu" target="_blank" rel="noopener">UMD Smith School</a></li>
                     <li><a href="https://warrington.ufl.edu" target="_blank" rel="noopener">UF Warrington College</a></li>
                     <li><a href="https://business.lehigh.edu" target="_blank" rel="noopener">Lehigh College of Business</a></li>
                     <li><a href="https://parker.georgiasouthern.edu" target="_blank" rel="noopener">Georgia Southern Parker College</a></li>
@@ -1249,7 +925,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>&copy; 2025 Center for Gender, Compensation &amp; Labor Analytics. All rights reserved.</span>
+            <span>&copy; 2025 Center for Gender, Compensation &amp; Labor Analytics</span>
             <div class="footer-affiliations">
                 <span>Villanova</span>
                 <span>Maryland</span>
@@ -1261,43 +937,25 @@
     </div>
 </footer>
 
-<!-- ===== JAVASCRIPT ===== -->
 <script>
-    // Nav scroll effect
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
         navbar.classList.toggle('scrolled', window.scrollY > 20);
     });
 
-    // Mobile nav toggle
     const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
-    navToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
-    });
-    // Close mobile nav on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
+    navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
 
-    // Publication filter
-    function filterPubs(cat) {
-        const items = document.querySelectorAll('.pub-item');
-        const filters = document.querySelectorAll('.pub-filter');
-
-        filters.forEach(f => f.classList.remove('active'));
-        event.target.classList.add('active');
-
-        items.forEach(item => {
-            if (cat === 'all' || item.dataset.cat === cat) {
-                item.style.display = 'grid';
-            } else {
-                item.style.display = 'none';
-            }
+    function filterPubs(cat, e) {
+        document.querySelectorAll('.pub-filter').forEach(f => f.classList.remove('active'));
+        e.target.classList.add('active');
+        document.querySelectorAll('.pub-item').forEach(item => {
+            item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'grid' : 'none';
         });
     }
 
-    // Smooth reveal on scroll
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -1305,15 +963,14 @@
                 entry.target.style.transform = 'translateY(0)';
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
-    document.querySelectorAll('.person-card, .affiliate-card, .research-card, .impact-card, .pillar').forEach(el => {
+    document.querySelectorAll('.person-card, .affiliate-card, .research-card, .impact-card, .pillar, .work-card').forEach(el => {
         el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        el.style.transform = 'translateY(18px)';
+        el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
         observer.observe(el);
     });
 </script>
-
 </body>
 </html>
